@@ -75,7 +75,7 @@ export const MusicPlayer = forwardRef<MusicPlayerHandle, MusicPlayerProps>(
           ref={audioRef}
           id="audio"
           loop
-          preload="auto"
+          preload="none"
           src="/assets/music.mp3"
         />
       </>

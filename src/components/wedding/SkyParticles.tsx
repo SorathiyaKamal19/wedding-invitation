@@ -86,7 +86,7 @@ export const SkyParticles: React.FC = () => {
     }
 
     const particles: Particle[] = [];
-    const maxParticles = width < 640 ? 25 : 50;
+    const maxParticles = width < 640 ? 18 : 34;
 
     // Initialize particles
     for (let i = 0; i < maxParticles; i++) {
@@ -111,6 +111,11 @@ export const SkyParticles: React.FC = () => {
     let lastTime = performance.now();
 
     const loop = (now: number) => {
+      if (document.hidden) {
+        lastTime = now;
+        animId = requestAnimationFrame(loop);
+        return;
+      }
       const dt = Math.min((now - lastTime) / 16.67, 2.5);
       lastTime = now;
       const t = now / 1000;
