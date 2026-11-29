@@ -194,7 +194,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
         </div>
       </div>
 
-      <a className="cue" href="#gaja" aria-label="Scroll down">
+      <a
+        className="cue"
+        href="#gaja"
+        aria-label="Scroll down"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("gaja")?.scrollIntoView({ behavior: "smooth" });
+        }}
+      >
         <span>Scroll</span>
         <i />
       </a>

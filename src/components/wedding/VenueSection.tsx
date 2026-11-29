@@ -10,10 +10,32 @@ interface VenueSectionProps {
 export const VenueSection: React.FC<VenueSectionProps> = ({ data }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyAddress = () => {
+  const handleCopyAddress = async () => {
     const fullText = `${data.venue.name}, ${data.venue.address.replace(/\n/g, ", ")}`;
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(fullText);
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(fullText);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = fullText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }

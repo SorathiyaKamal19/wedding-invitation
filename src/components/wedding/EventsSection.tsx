@@ -92,11 +92,13 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ data }) => {
     const endHour = String((parseInt(hour, 10) + 3) % 24).padStart(2, "0");
     const endDate = `${year}${month}${day}T${endHour}${min}00`;
 
-    const title = encodeURIComponent(`Aarav & Ananya's Wedding: ${event.name}`);
+    const title = encodeURIComponent(
+      `${data.couple.groom.first} & ${data.couple.bride.first}'s Wedding: ${event.name}`
+    );
     const details = encodeURIComponent(`${event.note} | Dress code: ${event.dressCode}`);
     const location = encodeURIComponent(`${event.venue}, ${event.address}`);
 
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDate}/${endDate}&details=${details}&location=${location}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDate}/${endDate}&ctz=Asia/Kolkata&details=${details}&location=${location}`;
   };
 
   return (

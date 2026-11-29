@@ -10,9 +10,31 @@ interface CoupleSectionProps {
 export const CoupleSection: React.FC<CoupleSectionProps> = ({ data }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyHashtag = () => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(data.hashtag);
+  const handleCopyHashtag = async () => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(data.hashtag);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = data.hashtag;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = data.hashtag;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }

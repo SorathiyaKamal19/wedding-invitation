@@ -271,7 +271,15 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ data }) => {
         </div>
       </div>
 
-      <a className="cue" href="#count" aria-label="Scroll to countdown">
+      <a
+        className="cue"
+        href="#count"
+        aria-label="Scroll to countdown"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("count")?.scrollIntoView({ behavior: "smooth" });
+        }}
+      >
         <span>Scroll</span>
         <i />
       </a>
