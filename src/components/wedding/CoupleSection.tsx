@@ -78,8 +78,8 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ data }) => {
             <span className="text-sm sm:text-xl md:text-2xl font-playfair text-gold-lt tracking-wider font-semibold break-all sm:break-normal">
               {data.hashtag}
             </span>
-            <span className="text-[10px] sm:text-xs font-mono uppercase px-2 py-0.5 rounded bg-gold/20 text-gold-pale border border-gold/30">
-              {copied ? "✓ Copied!" : "Copy"}
+            <span className="text-[10px] sm:text-xs font-mono uppercase px-2 py-0.5 rounded bg-gold/20 text-gold-pale border border-gold/30 inline-flex items-center gap-1">
+              {copied ? "Copied" : "Copy"}
             </span>
             <img
               loading="lazy"

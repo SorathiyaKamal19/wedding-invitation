@@ -284,7 +284,7 @@ export const weddingData: WeddingData = {
     },
   ],
   media: {
-    logo: "/assets/couple-logo.webp",
+    logo: "/assets/couple-logo.jpg",
     music: "Wedding melody",
     musicSrc: "/assets/music.mp3",
     gallery: [

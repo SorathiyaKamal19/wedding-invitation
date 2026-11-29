@@ -17,7 +17,6 @@ import { StorySection } from "@/components/wedding/StorySection";
 import { FilmSection } from "@/components/wedding/FilmSection";
 import { GallerySection } from "@/components/wedding/GallerySection";
 import { VenueSection } from "@/components/wedding/VenueSection";
-import { RSVPSection } from "@/components/wedding/RSVPSection";
 import { FooterSection } from "@/components/wedding/FooterSection";
 
 export default function WeddingPage() {
@@ -94,8 +93,6 @@ export default function WeddingPage() {
         <GallerySection data={weddingData} />
 
         <VenueSection data={weddingData} />
-
-        <RSVPSection data={weddingData} />
 
         <FooterSection data={weddingData} />
       </main>

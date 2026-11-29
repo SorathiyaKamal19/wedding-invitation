@@ -180,7 +180,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({ onOpen, isOpen }) =>
           </svg>
 
           <div className="cv-seal">
-            <img src="/assets/couple-logo.webp" alt="The couple's monogram" />
+            <img src="/assets/couple-logo.jpg" alt="The couple's monogram" />
           </div>
         </div>
 

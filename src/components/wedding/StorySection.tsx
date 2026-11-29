@@ -119,7 +119,7 @@ export const StorySection: React.FC<StorySectionProps> = ({ data }) => {
           <img
             loading="lazy"
             decoding="async"
-            src="/assets/el/swan.webp"
+            src="/assets/el/swan.png"
             alt=""
           />
         </div>

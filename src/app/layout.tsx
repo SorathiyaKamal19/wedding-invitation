@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Aarav & Ananya · 4 December 2027",
   description: "Together with our families, we invite you to join us as we take our vows.",
   icons: {
-    icon: "/assets/couple-logo.webp",
+    icon: "/assets/couple-logo.jpg",
   },
   openGraph: {
     title: "Aarav & Ananya · 4 December 2027",
